@@ -1,0 +1,50 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+  
+
+
+		<h:form id="infoForm1">
+				<p:panelGrid columns="2">
+					<f:facet name="header">
+						<h:outputText value="Melde gefundene Netze!" />
+					</f:facet>
+
+					<h:outputText value="Name: *" />
+					<h:outputText rendered="#{!loginController.loging}" required="true"
+						value="Anonym" />
+					<h:outputText rendered="#{loginController.loging}"
+						value="#{loginController.benutzer.name}" />
+						
+									<h:outputText value="Längengrad: *" />
+					<p:inputNumber value="#{mapController.netzschreiben.longitude}"
+						decimalPlaces="6" minValue="-180" maxValue="180" />
+
+					<h:outputText value="Breitengrad: *" />
+					<p:inputNumber value="#{mapController.netzschreiben.latitude}"
+						decimalPlaces="6" minValue="-90" maxValue="90" />
+
+
+					<h:outputText value="Größe: *" />
+					<p:inputNumber value="#{mapController.netzschreiben.m2}"
+						minValue="1" maxValue="50" />
+
+					<h:outputText value="" />
+					<p:commandButton required="true" value="Melden"
+						action="#{mapController.netzSpeichern(mapController.getNetzschreiben())}" />
+				</p:panelGrid>
+				<p:messages>
+					<p:autoUpdate />
+				</p:messages>
+			</h:form>
+
+</ui:composition>
+
+
+
+
+
+	

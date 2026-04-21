@@ -1,0 +1,63 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+
+	<div class="gmap_contaner">
+		<script
+			src="https://maps.google.com/maps/api/js?key=AIzaSyCvCDkYieuUBmMWon_mfLAfjuaeuosuqow&amp;sensor=false"></script>
+
+		<h:form prependId="false">
+
+			<p:panelGrid columns="1">
+				<f:facet name="header">
+					<h:outputText value="Weltkarte:" />
+				</f:facet>
+
+				<p:gmap id="gmap" center="0,0" zoom="1" type="SATELLITE"
+					model="#{mapController.advancedModel}"
+					style="width:600px;height:600px">
+
+					<p:ajax event="overlaySelect" update="infoForm"
+						listener="#{mapController.onMarkerSelect}" />
+				</p:gmap>
+			</p:panelGrid>
+
+		</h:form>
+
+	</div>
+	<div>
+		<h:form>
+			<p:panelGrid columns="3">
+				<f:facet name="header">
+					<h:outputText value="Steuerung:" />
+				</f:facet>
+
+				<p:commandButton update="gmap" value="Alles Netze"
+					action="#{mapController.karteLaden(0)}" />
+
+				<p:commandButton update="gmap" value="Zu bergende Netze"
+					action="#{mapController.karteLaden(1)}"
+					rendered="#{loginController.loging}" />
+
+				<p:commandButton update="gmap" value="Netze in bergung"
+					action="#{mapController.karteLaden(2)}"
+					rendered="#{loginController.loging}" />
+
+			</p:panelGrid>
+		</h:form>
+
+	</div>
+
+
+
+</ui:composition>
+
+
+
+
+
+

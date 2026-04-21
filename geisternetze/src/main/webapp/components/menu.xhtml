@@ -1,0 +1,78 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	>
+
+  
+
+
+<div>
+			<h:form>
+				<p:breadCrumb>
+					<p:menuitem outcome="/geisternetzkarte.xhtml" value="Startseite" />
+					<p:menuitem outcome="/registrieren.xhtml" value="Registrieren" />
+
+
+				</p:breadCrumb>
+			</h:form>
+		</div>
+
+
+
+		<div class="loginsystem">
+			<h:form rendered="#{!loginController.loging}">
+
+				<div class="card">
+
+					<div class="grid ui-fluid">
+						<div class="col-12 md:col-4">
+							<div class="ui-inputgroup">
+								<div class="ui-inputgroup-addon">
+									<i class="pi pi-user"></i>
+								</div>
+								<p:inputText required="true"
+									value="#{loginController.benutzer.name}" placeholder="Username" />
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+				<div class="grid ui-fluid">
+					<div class="col-12 md:col-4">
+						<div class="ui-inputgroup">
+							<div class="ui-inputgroup-addon">
+								<i class="pi pi-user"></i>
+							</div>
+							<p:password required="true"
+								value="#{loginController.benutzer.passwort}"
+								placeholder="Passwort" />
+						</div>
+					</div>
+				</div>
+				<p:commandButton value="Anmelden"
+					action="#{loginController.loging()}" update="einloggen" />
+
+				<p:messages id="einloggen">
+					<p:autoUpdate />
+				</p:messages>
+
+			</h:form>
+
+			<h:form rendered="#{loginController.loging}">
+				<p:commandButton value="Logout" styleClass="ui-button-danger"
+					action="#{loginController.logout()}" />
+			</h:form>
+		</div>
+
+	
+
+</ui:composition>
+
+
+
+
+
+	

@@ -1,0 +1,64 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+  
+
+
+		<p:card>
+		
+   
+ 
+
+			<h:form id="regForm">
+
+
+				<span class="ui-float-label"> <p:inputText required="true"
+						id="username" value="#{registerController.benutzer.name}">
+						<f:validateLength minimum="6" maximum="20" />
+					</p:inputText> <p:outputLabel value="Username" />
+				</span>
+				<br />
+
+				<span class="ui-float-label"> <p:password required="true"
+						id="password" value="#{registerController.benutzer.passwort}">
+						<f:validateLength minimum="6" maximum="20" />
+					</p:password> <p:outputLabel value="Passwort" />
+				</span>
+				<br />
+
+				<span class="ui-float-label"> <p:inputText required="true"
+						id="telefon" value="#{registerController.benutzer.telefonnummer}">
+						<f:validateRegex pattern="[+][0-9]{6,20}" />
+					</p:inputText> <p:outputLabel value="Telefon +491712345678" />
+				</span>
+				<br />
+
+
+				<p:commandButton value="Registrieren"
+					action="#{registerController.benutzerErstellen()}"
+					update="registrierenmsg" />
+
+
+			<p:messages id="registrierenmsg">
+					<p:autoUpdate />
+				</p:messages>
+
+	
+			</h:form>
+
+
+
+		</p:card>
+
+
+
+</ui:composition>
+
+
+
+
+
+	

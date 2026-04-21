@@ -1,0 +1,58 @@
+body {
+	display: block;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	
+	
+	background-image: url('../image/netz.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.header {
+		width: 100%;
+	}
+
+.content {
+	width: 100%;
+	display: flex;
+	justify-content: space-around; /* horizontal */
+	align-items: center; /* vertikal */
+}
+
+.statistic {
+	width: 300px;
+}
+
+.loginsystem {
+	width: 600px;
+}
+
+.report {
+	width: 300px;
+}
+
+.map {
+	width: 600px;
+}
+
+.footer {
+	width: 100%;
+	display: flex;
+	justify-content: center; /* horizontal */
+	align-items: center; /* vertikal */
+}
+
+.reg1 {
+	display: flex;
+	justify-content: center; /* horizontal */
+	align-items: center; /* vertikal */
+}
+.mymap{
+	    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+

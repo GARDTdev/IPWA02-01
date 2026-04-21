@@ -1,0 +1,65 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+
+
+
+
+			<h:form id="infoForm" rendered="#{loginController.loging}">
+				<p:panelGrid columns="2">
+					<f:facet name="header">
+						<h:outputText value="Ausgewähltes Netz:" />
+					</f:facet>
+
+
+
+					<h:outputText value="ID:" />
+					<h:outputText value="#{mapController.netz.id}" />
+
+					<h:outputText value="Telefon:" />
+					<h:outputText value="#{mapController.netz.melder.telefonnummer}" />
+
+					<h:outputText value="Status:" />
+					<h:outputText
+						value="#{mapController.netz.getStatusdef(mapController.netz.status)}" />
+
+					<h:outputText value="Wird geborgen von:" />
+					<h:outputText value="#{mapController.netz.bergender.name}" />
+
+					<h:outputText value="Wurde gemeldet von:" />
+					<h:outputText value="#{mapController.netz.melder.name}" />
+
+					<h:outputText value="Längengrad:" />
+					<h:outputText value="#{mapController.netz.longitude}" />
+
+					<h:outputText value="Breitengrad:" />
+					<h:outputText value="#{mapController.netz.latitude}" />
+
+					<h:outputText value="Größe in m2:" />
+					<h:outputText value="#{mapController.netz.m2}" />
+
+					<h:outputText value="Netz Bergen" />
+					<p:commandButton update="infoForm gmap" value="Bergen"
+						action="#{mapController.bergen(3)}" />
+
+					<h:outputText value="Netz als geborgen markieren" />
+					<p:commandButton update="infoForm gmap" value="geborgen"
+						action="#{mapController.bergen(0)}" />
+
+
+				</p:panelGrid>
+			</h:form>
+
+
+
+</ui:composition>
+
+
+
+
+
+
